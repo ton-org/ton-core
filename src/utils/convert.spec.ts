@@ -49,6 +49,13 @@ describe("convert", () => {
     it("should throw an error due to insufficient precision of number", () => {
         expect(() => toNano(10000000.000000001)).toThrow();
     });
+    it("should convert negative fractional numbers toNano", () => {
+        expect(toNano(-0.1)).toBe(-100000000n);
+        expect(toNano(-0.33)).toBe(-330000000n);
+        expect(toNano(-0.000000001)).toBe(-1n);
+        expect(toNano(-10.000000001)).toBe(-10000000001n);
+        expect(() => toNano(-10000000.000000001)).toThrow();
+    });
     it("should convert numbers toNano", () => {
         for (let r of numberCases) {
             let c = toNano(r.real);
